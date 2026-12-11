@@ -1,0 +1,248 @@
+<!-- ============================================================
+  WHATSAPP NUMBER — YAHAN APNA NUMBER DALO (VS CODE MEIN)
+  ------------------------------------------------------------
+  Neeche <script> mein ek line hai:
+      const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+  Usko apne number se badal do.
+  Example: "919876543210"  (+91 ke saath, bina + aur bina space ke)
+  Baaki saare WhatsApp button khud usi number par khulenge.
+============================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASIF PAGE MANAGEMENT — Shahjahanpur Ki Shops Ke Liye</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; box-sizing: border-box; }
+    body { background: #FFD400; color: #111; font-family: 'Space Grotesk', sans-serif; line-height: 1.5; min-height: 100vh; }
+    a { text-decoration: none; color: inherit; }
+    .btn { display: inline-block; background: #111; color: #FFD400; padding: 20px 30px; font-weight: 800; border: 4px solid #111; box-shadow: 8px 8px 0 #111; font-size: 20px; text-transform: uppercase; letter-spacing: 1px; }
+    .btn:hover { transform: translate(4px,4px); box-shadow: 4px 4px 0 #111; }
+    .btn.bright { background: #FF4D00; color: #fff; }
+    .btn.insta { background: linear-gradient(45deg,#833AB4,#FD1D1D,#FCB045); color: #fff; }
+    .btn.insta:hover { box-shadow: 4px 4px 0 #111; transform: translate(4px,4px); }
+    .btn.whatsapp { background: #25D366; color: #111; font-size: 22px; padding: 22px 34px; }
+    .btn.whatsapp:hover { box-shadow: 4px 4px 0 #111; transform: translate(4px,4px); }
+
+    nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 16px 20px; border-bottom: 4px solid #111; background: #fff; position: sticky; top: 0; z-index: 100; }
+    .logo { font-family: 'Archivo Black'; font-size: 28px; background: #FF4D00; color: #fff; padding: 8px 16px; border: 4px solid #111; transform: rotate(-2deg); box-shadow: 6px 6px 0 #111; }
+    nav .right { display: flex; gap: 14px; align-items: center; font-weight: 800; flex-wrap: wrap; }
+    nav a.link { text-decoration: underline; }
+
+    .hero { padding: 60px 20px 30px; text-align: center; border-bottom: 4px solid #111; background: linear-gradient(180deg,#FFD400,#FFC200); }
+    .badge { display: inline-block; background: #FF4D00; color: #fff; border: 4px solid #111; padding: 10px 18px; font-weight: 800; transform: rotate(-2deg); box-shadow: 6px 6px 0 #111; margin-bottom: 24px; font-size: clamp(17px,4vw,24px); text-transform: uppercase; letter-spacing: 1px; }
+    h1 { font-family: 'Archivo Black'; font-size: clamp(44px,14vw,120px); line-height: .85; text-transform: uppercase; text-shadow: 8px 8px 0 #fff; margin-bottom: 20px; }
+    h1 .city { color: #FF4D00; }
+    .sub { max-width: 760px; margin: 0 auto 30px; font-size: clamp(19px,3vw,23px); font-weight: 800; color: #111; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+
+    .section { padding: 50px 20px; border-bottom: 4px solid #111; background: #fff; }
+    .section h2 { font-family: 'Archivo Black'; font-size: clamp(38px,10vw,76px); text-transform: uppercase; text-align: center; margin-bottom: 16px; text-shadow: 8px 8px 0 #FFD400; }
+    .section .intro { text-align: center; font-weight: 700; font-size: 19px; max-width: 760px; margin: 0 auto 30px; color: #333; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+    .card { border: 4px solid #111; box-shadow: 8px 8px 0 #111; padding: 24px; background:#fff; }
+    .card:nth-child(1){ background:#FFD400 } .card:nth-child(2){ background:#00C2FF } .card:nth-child(3){ background:#FF6B9D } .card:nth-child(4){ background:#7CFF6B } .card:nth-child(5){ background:#CDB4DB } .card:nth-child(6){ background:#FFB703 }
+    .card .emoji { font-size: 42px; display: block; margin-bottom: 10px; }
+    .card h3 { font-family: 'Archivo Black'; font-size: 24px; text-transform: uppercase; margin-bottom: 10px; }
+    .card p { font-size: 16px; font-weight: 700; color: #333; }
+    .small-row { opacity: .95; }
+    .small-row .card { padding: 18px; }
+    .small-row .card h3 { font-size: 19px; }
+    .small-row .card .emoji { font-size: 32px; }
+
+    /* CENTER FEATURED : Home Decor / Bakery / Sweets */
+    .featured { background: #111; color: #FFD400; }
+    .featured h2 { color: #fff; text-shadow: 8px 8px 0 #FF4D00; }
+    .featured .intro { color: #ddd; }
+    .featured-grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 18px; max-width: 1150px; margin: 0 auto; align-items: stretch; }
+    .feature-card { border: 4px solid #FFD400; box-shadow: 10px 10px 0 #FF4D00; padding: 30px 22px; text-align: center; color: #111; }
+    .feature-card.center-card { transform: scale(1.06); border-color: #fff; box-shadow: 12px 12px 0 #FFD400; position: relative; z-index: 2; }
+    .feature-card:nth-child(1){ background:#CDB4DB } .feature-card:nth-child(2){ background:#FF6B9D } .feature-card:nth-child(3){ background:#FFB703 }
+    .feature-card .emoji { font-size: 58px; display: block; margin-bottom: 12px; }
+    .center-card .emoji { font-size: 72px; }
+    .feature-card h3 { font-family: 'Archivo Black'; font-size: clamp(24px,3vw,32px); text-transform: uppercase; margin-bottom: 12px; }
+    .feature-card p { font-weight: 800; font-size: 17px; }
+    .star-tag { display:inline-block; background:#111; color:#FFD400; border:3px solid #111; padding:6px 12px; font-weight:900; font-size:13px; text-transform:uppercase; margin-bottom:14px; transform: rotate(-2deg); }
+
+    .process { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; max-width:1100px; margin:0 auto; }
+    .step { background: #FFD400; border: 4px solid #111; box-shadow: 8px 8px 0 #111; padding: 26px 20px; text-align: center; min-width: 220px; flex: 1; max-width: 280px; }
+    .step b { display: block; font-family: 'Archivo Black'; font-size: 44px; line-height: 1; margin-bottom: 10px; }
+    .step span { font-weight: 800; font-size: 16px; display: block; }
+
+    .problem { background: #111; color: #FFD400; text-align: center; padding: 50px 20px; }
+    .problem h2 { font-family: 'Archivo Black'; font-size: clamp(40px,10vw,80px); text-transform: uppercase; margin-bottom: 20px; text-shadow: 8px 8px 0 #FF4D00; }
+    .problem p { font-size: 20px; font-weight: 700; margin: 0 auto 10px; max-width: 780px; }
+    .stats { display: flex; gap: 20px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+    .stat { background: #FF4D00; border: 4px solid #111; box-shadow: 8px 8px 0 #111; padding: 26px 20px; text-align: center; min-width: 200px; flex: 1; max-width: 300px; }
+    .stat b { display: block; font-family: 'Archivo Black'; font-size: 32px; line-height: 1.1; color: #fff; text-transform: uppercase; }
+    .stat span { font-weight: 800; font-size: 15px; margin-top: 10px; display: block; color: #fff; }
+
+    .cta { text-align: center; padding: 60px 20px; background: #FF4D00; color: #fff; border-top: 4px solid #111; border-bottom: 4px solid #111; }
+    .cta h2 { font-family: 'Archivo Black'; font-size: clamp(44px,11vw,100px); text-transform: uppercase; margin-bottom: 20px; text-shadow: 8px 8px 0 #111; }
+    .cta p { font-size: 20px; font-weight: 800; margin: 0 auto 30px; max-width: 720px; }
+    .cta .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .cta .btn.whatsapp { background: #25D366; color: #111; }
+
+    .address-box { max-width: 900px; margin: 0 auto; background: #FFD400; border: 4px solid #111; box-shadow: 10px 10px 0 #111; padding: 30px 24px; text-align: center; }
+    .address-box h3 { font-family: 'Archivo Black'; font-size: clamp(26px,6vw,40px); text-transform: uppercase; margin-bottom: 12px; }
+    .address-box .addr { font-size: clamp(20px,4vw,28px); font-weight: 900; background: #fff; border: 3px solid #111; display: inline-block; padding: 14px 20px; margin: 8px 0 14px; }
+    .address-box p { font-weight: 800; }
+
+    .contact { background: #fff; padding: 40px 20px; text-align: center; border-bottom: 4px solid #111; }
+    .contact h2 { font-family: 'Archivo Black'; font-size: clamp(36px,10vw,60px); text-transform: uppercase; margin-bottom: 20px; text-shadow: 6px 6px 0 #FFD400; }
+    .contact p { font-size: 20px; font-weight: 800; margin-bottom: 16px; }
+    .contact .info { font-size: 28px; font-weight: 900; color: #FF4D00; font-family: 'Archivo Black'; }
+
+    footer { padding: 20px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #111; color: #FFD400; font-weight: 800; font-size: 14px; }
+
+    /* Floating WhatsApp button */
+    .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 999; background: #25D366; color: #111; border: 4px solid #111; box-shadow: 6px 6px 0 #111; font-family: 'Archivo Black'; padding: 16px 20px; font-size: 18px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+    .wa-float:hover { transform: translate(3px,3px); box-shadow: 3px 3px 0 #111; }
+
+    @media (max-width: 820px) { .featured-grid { grid-template-columns: 1fr; } .feature-card.center-card { transform: none; order: -1; } h1 { font-size: clamp(36px,12vw,80px); } .process { flex-direction: column; align-items: center; } .cta .btns, .hero-btns { flex-direction: column; align-items: center; } .wa-float { left: 16px; right: 16px; justify-content: center; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">ASIF!</a>
+  <div class="right">
+    <span>📍 Shahjahanpur</span>
+    <span>@asifgamer264</span>
+    <a class="link" href="https://www.instagram.com/asifgamer264/" target="_blank">INSTAGRAM ↗</a>
+    <a class="btn insta" href="https://ig.me/m/asifgamer264" target="_blank" style="padding:12px 18px;font-size:16px;box-shadow:5px 5px 0 #111;">📩 Insta DM</a>
+    <a class="btn whatsapp whatsapp-link" href="#" target="_blank" style="padding:12px 18px;font-size:16px;box-shadow:5px 5px 0 #111;">💬 WhatsApp</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="badge">★ Shahjahanpur Ki Shops Ke Liye Special ★</div>
+  <h1>Social Media<br>Page Management<br>For <span class="city">Shahjahanpur</span><br>Shop Owners</h1>
+  <p class="sub">Aapki shop Shahjahanpur mein accha hai, lekin pehchan sirf aas-paas ke logo tak hai? Hum aapka Instagram aur Facebook page aise handle karenge ki bahar ke log bhi aapko janenge — out-of-city customers aayenge aur aapka promotion hoga.</p>
+  <div class="hero-btns">
+    <a class="btn insta" href="https://ig.me/m/asifgamer264" target="_blank">📩 Insta Par DM Karo →</a>
+    <a class="btn whatsapp whatsapp-link" href="#" target="_blank">💬 WhatsApp Par Baat Karo</a>
+  </div>
+</section>
+
+<section class="problem">
+  <h2>Shahjahanpur Mein</h2>
+  <p>Shop toh acchi chal raha hai, lekin naam sirf mohalle tak simta hai. Bahar ke log aapke baare mein jante hi nahi — toh aap tak aayenge kaise?</p>
+  <div class="stats">
+    <div class="stat"><b>Sirf<br>apna area</b><span>Abhi sirf aas-paas ke log jante hain</span></div>
+    <div class="stat"><b>CITY<br>KE BAHAR</b><span>Out-of-city logo tak promotion aur pehchan</span></div>
+    <div class="stat"><b>24/7</b><span>Aapka naam aur promotion hamesha online rahega</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Bahar Ke Logo Tak<br>Pehchan Banayenge</h2>
+  <p class="intro">Koi photo upload karne ki tension nahi. Hum aapke page par daily content, reels aur sahi promotion chalakar aapko naye sheheron ke logo ke saamne laayenge.</p>
+  <div class="grid small-row">
+    <div class="card"><span class="emoji">👕</span><h3>Fashion Store</h3><p>Bahar ke logo ko aapke kapde dikhayenge — pehna hua style dekhkar log aapko dhundhenge.</p></div>
+    <div class="card"><span class="emoji">🍔</span><h3>Food & Cafe</h3><p>Naam suna to log aayenge.</p></div>
+    <div class="card"><span class="emoji">📱</span><h3>Mobile Shop</h3><p>New phone aur offer ki khabar bahar tak phailayenge.</p></div>
+    <div class="card"><span class="emoji">💇</span><h3>Salon & Beauty</h3><p>Style aur kaam dikhega aise ki bahar ke log bhi appointment ke liye aapka naam yaad rakhenge.</p></div>
+    <div class="card"><span class="emoji">🏠</span><h3>Home Decor</h3><p>Aapka kaam dusre ilakon tak dikhega — log ghar sajane ke liye aapko hi dhundhenge.</p></div>
+    <div class="card"><span class="emoji">💍</span><h3>Jewellery</h3><p>Shahjahanpur ki jewellery shops ke liye — bahar ke logo tak pehchan banega.</p></div>
+  </div>
+</section>
+
+<!-- CENTER FEATURED -->
+<section class="section featured">
+  <h2>★ Hamari Speciality ★<br>Center Mein</h2>
+  <p class="intro">Shahjahanpur mein in teen kaam ke liye hum sabse zyada jaane jayenge — Home Decor, Bakery aur Sweets.</p>
+  <div class="featured-grid">
+    <div class="feature-card">
+      <span class="star-tag">Special</span>
+      <span class="emoji">🏠</span>
+      <h3>Home Decor</h3>
+      <p>Aapka kaam dusre ilakon ke logo ko bhi dikhega, isse nayi pehchan banne mein madad milegi.</p>
+    </div>
+    <div class="feature-card center-card">
+      <span class="star-tag">Sabse Badi Pehchan</span>
+      <span class="emoji">🎂</span>
+      <h3>Bakery & Sweets</h3>
+      <p>Birthday cake, mithaas aur special order — yehi cheez log sabse zyada dhundhte hain. Hum aapki bakery aur sweets ki dukaan ko Shahjahanpur ke bahar tak mashhoor karenge, taaki function ke liye log seedha aapko yaad karein.</p>
+    </div>
+    <div class="feature-card">
+      <span class="star-tag">Special</span>
+      <span class="emoji">💍</span>
+      <h3>Jewellery</h3>
+      <p>Mithi yaad, shaadi ke liye — bahar ke logo bhi aapki dukaan ko pehchanenge.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Kaise Kaam Karegi Hamari Team</h2>
+  <div class="process">
+    <div class="step"><b>01</b><span>Page Set-up<br>Aur Branding</span></div>
+    <div class="step"><b>02</b><span>Time2Time content<br>Aur Posting</span></div>
+    <div class="step"><b>03</b><span>Shahjahanpur Se Bahar<br>Promotion</span></div>
+    <div class="step"><b>04</b><span>Bahar Ke Logo Tak<br>Pehchan Ki Koshish</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Hamara 📍 Address</h2>
+  <p class="intro">📍 GF COLLEGE NEAR PWD OFFICE SHAHJAHANPUR.</p>
+  <div class="address-box">
+    <h3> HAM KAAM KAISE KRTE HAIN</h3>
+    <div class="addr">1.Ham Aapki Shop Pr Visit Krte Hain.</div>
+    <div class="addr">2.Thoda Shoot Krte Hain.</div>
+    <div class="addr">3.Fir Apne Office Me reel Edit Krte Hain.</div>
+    <div class="addr">4.Next Day Aapki Reel Aapke Page Pr.</div>
+    <br>
+    <a class="btn whatsapp whatsapp-link" href="#" target="_blank">💬 WhatsApp Karo</a>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Shahjahanpur Ke<br>Shop Owners —<br>Abhi Baat Karo</h2>
+  <p>Page management ki jaankari ke liye abhi WhatsApp ya Instagram par message karein. Seats limited hain.</p>
+  <div class="btns">
+    <a class="btn whatsapp whatsapp-link" href="#" target="_blank">💬 WhatsApp →</a>
+    <a class="btn insta" href="https://ig.me/m/asifgamer264" target="_blank">📩 Insta DM →</a>
+  </div>
+</section>
+
+<section class="contact">
+  <h2>contact us for more information</h2>
+  <h2>+91 7977092101</h2>
+  <p>Bina kisi jhijhak ke baat karein — Shahjahanpur se.</p>
+  <a class="info" href="https://ig.me/m/asifgamer264" target="_blank" style="display:inline-block;">@asifgamer264 — DM Karo 📩</a><br><br><a class="btn insta" href="https://ig.me/m/asifgamer264" target="_blank">📩 Insta Par DM Karo</a> <a class="btn whatsapp whatsapp-link" href="#" target="_blank">💬 WhatsApp Karo</a>
+  <p style="margin-top:10px;font-weight:700;font-size:16px">Instagram par DM karo, ya upar wala WhatsApp button dabao.</p>
+</section>
+
+<footer>
+  <a href="https://ig.me/m/asifgamer264" target="_blank" style="text-decoration:underline;">instagram DM:- @asifgamer264 📩</a>
+  <span>Whatsapp No:- +91 7977092101</span>
+  <span>Cantt, GF College, Govt Quarters, Shahjahanpur</span>
+</footer>
+
+<!-- Floating WhatsApp button -->
+<a class="wa-float whatsapp-link" href="#" target="_blank"><span style="font-size:24px;">💬</span> WhatsApp Karo</a>
+
+<script>
+  // ============================================================
+  //  WHATSAPP NUMBER — YAHAN APNA NUMBER DALO (VS CODE MEIN)
+  //  Country code ke saath likho, bina + aur bina space ke.
+  //  Example India: "919876543210"
+  // ============================================================
+  // <-- apna number yahan dalein (country code ke saath, bina + aur space ke)
+  const WHATSAPP_NUMBER = "917977092101";
+  const WHATSAPP_MESSAGE = "Hi bhai, mujhe apne shop ka page handle karwana hai.";
+
+  document.querySelectorAll('.whatsapp-link').forEach(function(el) {
+    el.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+    el.target = "_blank";
+    el.rel = "noopener";
+  });
+</script>
+
+</body>
+</html>
